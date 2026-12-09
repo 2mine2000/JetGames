@@ -8,6 +8,7 @@ import com.intellij.ui.components.JBList;
 import com.intellij.ui.content.Content;
 import com.intellij.ui.content.ContentFactory;
 import com.intellij.util.IconUtil;
+import com.intellij.util.ui.JBUI;
 import net.i2mine.jetgames.core.Game;
 import net.i2mine.jetgames.games.tictactoe.TicTacToe;
 import org.jetbrains.annotations.NotNull;
@@ -33,12 +34,19 @@ public class GamingToolWindowFactory implements ToolWindowFactory {
         private final JBList<Game> content = new JBList<>(new TicTacToe(), new TicTacToe(), new TicTacToe());
 
         private GamingToolWindow() {
-            content.setFixedCellHeight(44);
+            content.setFixedCellHeight(64);
+            content.setFixedCellWidth(64);
+            content.setLayoutOrientation(JBList.HORIZONTAL_WRAP);
+            content.setVisibleRowCount(-1);
+
             content.setCellRenderer(new ColoredListCellRenderer<>() {
                 @Override
                 protected void customizeCellRenderer(@NotNull JList<? extends Game> list, Game game, int index, boolean selected, boolean hasFocus) {
-                    setIcon(IconUtil.scale(game.getIcon(), this, 2.5f));
-                    append(game.getName());
+                    Icon icon = game.getIcon();
+                    int size = Math.max(icon.getIconWidth(), icon.getIconHeight());
+                    int wanted = 60;
+                    float factor = (float) wanted /size;
+                    setIcon(IconUtil.scale(game.getIcon(), this, factor));
                 }
             });
         }
