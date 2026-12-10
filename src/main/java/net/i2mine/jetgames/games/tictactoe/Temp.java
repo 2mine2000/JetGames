@@ -1,0 +1,30 @@
+package net.i2mine.jetgames.games.tictactoe;
+
+import net.i2mine.jetgames.core.Game;
+import net.i2mine.jetgames.resources.JGIcons;
+import net.i2mine.jetgames.resources.JGMessages;
+import org.jetbrains.annotations.NotNull;
+
+import javax.swing.*;
+
+public class Temp implements Game {
+    @Override
+    public @NotNull String getName() {
+        return "Le noir qui crie tellement";
+    }
+
+    @Override
+    public @NotNull Icon getIcon() {
+        return JGIcons.GamesTab;
+    }
+
+    @Override
+    public JComponent createComponent() {
+        return null;
+    }
+
+    @Override
+    public void dispose() {
+
+    }
+}
