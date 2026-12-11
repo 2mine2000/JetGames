@@ -13,6 +13,7 @@ import net.i2mine.jetgames.swing.GameCellRenderer;
 import org.jspecify.annotations.NonNull;
 
 import javax.swing.*;
+import java.awt.*;
 
 public class GamingToolWindowFactory implements ToolWindowFactory {
 
@@ -34,8 +35,7 @@ public class GamingToolWindowFactory implements ToolWindowFactory {
         private GamingToolWindow() {
             content.setLayoutOrientation(JBList.HORIZONTAL_WRAP);
             content.setVisibleRowCount(-1);
-
-            content.setCellRenderer(new GameCellRenderer(90, 120));
+            content.setCellRenderer(new GameCellRenderer(90));
         }
 
         private JComponent getContent() {

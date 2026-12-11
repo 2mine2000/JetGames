@@ -1,5 +1,6 @@
 package net.i2mine.jetgames.swing;
 
+import com.intellij.openapi.util.text.HtmlChunk;
 import com.intellij.openapi.util.text.StringUtil;
 import com.intellij.ui.JBColor;
 import com.intellij.ui.components.JBLabel;
@@ -14,6 +15,7 @@ import javax.swing.text.View;
 import java.awt.*;
 
 public abstract class CardCellRenderer<T> extends JBPanel<JBPanel<?>> implements ListCellRenderer<T> {
+    private static final String HTML = "";
     private final JBLabel titleLabel = new TitleLabel();
     private final JBLabel iconLabel = new JBLabel();
 
@@ -35,7 +37,7 @@ public abstract class CardCellRenderer<T> extends JBPanel<JBPanel<?>> implements
         iconLabel.setVerticalAlignment(JBLabel.CENTER);
 
         titleLabel.setHorizontalAlignment(JBLabel.CENTER);
-        titleLabel.setVerticalAlignment(JBLabel.CENTER);
+        titleLabel.setVerticalAlignment(JBLabel.TOP);
 
         add(iconLabel, BorderLayout.NORTH);
         add(titleLabel, BorderLayout.CENTER);
@@ -50,7 +52,7 @@ public abstract class CardCellRenderer<T> extends JBPanel<JBPanel<?>> implements
         }
         iconLabel.setIcon(icon);
         titleLabel.setText(
-                "<html><div style='text-align:center'>" + StringUtil.escapeXmlEntities(getTitle(value)) + "</div></html>"
+                HtmlChunk.div().style("text-align: center;").addText(getTitle(value)).wrapWith(HtmlChunk.html()).toString()
         );
         titleLabel.setFont(list.getFont());
         titleLabel.setForeground(list.getForeground());
@@ -66,9 +68,10 @@ public abstract class CardCellRenderer<T> extends JBPanel<JBPanel<?>> implements
             int scaledArc = JBUI.scale(10);
             Rectangle card = iconLabel.getBounds();
 
-            g2.setColor(selected ? Color.RED : Color.BLUE);
+            g2.setColor(JBUI.CurrentTheme.DefaultTabs.hoverBackground());
             g2.fillRoundRect(card.x, card.y, card.width, card.height, scaledArc, scaledArc);
-            g2.setColor(selected ? Color.ORANGE : Color.CYAN);
+            g2.setColor(JBUI.CurrentTheme.DefaultTabs.borderColor().brighter());
+            g2.setStroke(new BasicStroke(JBUI.scale(2)));
             g2.drawRoundRect(card.x, card.y, card.width - 1, card.height - 1, scaledArc, scaledArc);
         }
         finally {
@@ -102,10 +105,10 @@ public abstract class CardCellRenderer<T> extends JBPanel<JBPanel<?>> implements
         @Override
         public Dimension getPreferredSize() {
             View view = (View) getClientProperty(BasicHTML.propertyKey);
-            if (view == null) return super.getPreferredSize();
+            int width = innerWidth();
+            if (view == null || width <= 0) return super.getPreferredSize();
 
             Insets insets = getInsets();
-            int width = innerWidth();
             view.setSize(width - insets.left - insets.right, 0);
             int height = (int) Math.ceil(view.getPreferredSpan(View.Y_AXIS));
             return new Dimension(width, height + insets.top + insets.bottom);
